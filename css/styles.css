@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: #d4d2c8;
+    color: #435442;
+}
+
+/* Portada */
+
+.portada {
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Composición visual */
+
+.escena {
+    position: relative;
+    width: min(100vw, 150svh);
+    aspect-ratio: 3 / 2;
+
+    transition:
+        transform 1.5s ease,
+        opacity 1.5s ease;
+}
+
+.imagen-portada {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+}
+
+/* Botón interactivo sobre el sello */
+
+.sello {
+    position: absolute;
+
+    left: 50%;
+    top: 63%;
+
+    width: 11%;
+    aspect-ratio: 1;
+
+    transform: translate(-50%, -50%);
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    cursor: pointer;
+
+    transition: box-shadow 0.4s ease;
+}
+
+.sello:hover {
+    box-shadow: 0 0 25px rgba(255, 230, 190, 0.6);
+}
+
+.sello:focus-visible {
+    outline: 2px solid #435442;
+    outline-offset: 5px;
+}
+
+/* Transición hacia el álbum */
+
+.portada.abriendo .escena {
+    transform: scale(2.5);
+    opacity: 0;
+}
+
+.portada.abriendo .sello {
+    pointer-events: none;
+}
+
+/* Álbum provisional */
+
+.album {
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #eae7dd;
+    text-align: center;
+    padding: 25px;
+
+    animation: aparecer 1s ease;
+}
+
+.album h1 {
+    font-size: 60px;
+    font-weight: normal;
+}
+
+.album p {
+    font-size: 24px;
+    margin-top: 20px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .escena {
+        transition: none;
+    }
+
+    .album {
+        animation: none;
+    }
+}
+
+/* Ajuste final de la portada */
+
+.portada {
+    background: radial-gradient(
+        ellipse at center,
+        #d8d3c6 0%,
+        #c8c3b5 65%,
+        #c0bbad 100%
+    );
+}
+
+.escena {
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+}
+
+/* ENREDADERAS LATERALES */
+
+.enredaderas {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.enredaderas img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    opacity: 1;
+    border: none;
+    outline: none;
+}
+

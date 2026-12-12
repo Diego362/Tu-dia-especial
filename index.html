@@ -6,6 +6,7 @@
 
     <title>Tu día especial</title>
 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Cormorant+Garamond:wght@500&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -17,8 +18,6 @@
             <img src="assets/decoraciones/enredadera.png"
                 alt="">
         </div>
-
-</div>
 
         <div class="escena">
 
@@ -35,13 +34,134 @@
 
     </main>
 
-    <!-- Menú principal provisional -->
-    <section class="album" id="album" hidden>
+    <main class="carta" id="carta" hidden>
+        <button class="boton-navegacion" id="ir-recuerdos" type="button">
+            Siguiente <span aria-hidden="true">→</span>
+        </button>
 
-        <h1>Tu día especial</h1>
-        <p>Bienvenida a nuestros recuerdos.</p>
+        <div class="enredaderas" aria-hidden="true">
+            <img src="assets/decoraciones/enredadera.png" alt="">
+        </div>
 
-    </section>
+        <article class="hoja" aria-labelledby="titulo-carta">
+            <h1 id="titulo-carta" tabindex="-1">Mili</h1>
+            <div class="mensaje">
+                <p>¡Hola, amor!</p>
+                <p>
+                    Ha pasado muchísimo tiempo desde que escribí una carta. No sé muy bien qué escribir.
+                    Para serte sincero, estoy improvisando todo lo que escribo a medida que se me ocurre.
+                    Tal vez sea la forma más bonita de hacerlo, ¿no?
+                    Así podré dejar salir a flote lo que siento y pienso en este momento.
+                    ¿Cómo debería empezar? Bueno, lo primero sería que... Te amo.
+                    Sé que lo digo mucho y la verdad es que me da miedo que algún día esa palabra
+                    que te digo todo el tiempo pierda su significado dentro de ti.
+                    Aun así, quiero que sepas que cada vez que lo digo o pienso,
+                    lo hago desde lo más profundo de mi ser.
+                    Amo todo tu ser. Amo lo expresiva que eres. Me hace saber al momento cómo estás.
+                    Amo cómo, cuando vamos en la calle, tomas mi mano siempre, no importa si hace mucho calor.
+                    Amo verte sentada en tu escritorio, completamente enfocada porque estás haciendo algo.
+                    Amo cómo te ríes de las bobadas que yo digo.
+                    Amo cómo me preguntas si quiero jugar. Siento que te importan mis gustos.
+                    Amo cuando dices que me veo lindo aunque mi autoestima esté por los suelos.
+                    Amo cómo te brillan los ojitos cuando menciono algo de comer que se te antoja
+                    o cuando estamos en un sitio que te encanta.
+                    Cada día te conozco más y cada día encuentro un motivo más para amarte más y más.
+                </p>
+                <p>
+                    Estoy muy orgulloso de ti, ¿sabes? Tal vez no te imaginas cuánto.
+                    Cada uno de tus logros lo celebro incluso más que los míos.
+                    Me hace muy feliz verte cumplir tus metas, tus aspiraciones,
+                    y espero poder seguir apoyándote en cada sueño que tengas.
+                    Prometo dar todo de mí para apoyarte de todas las maneras que me sean posibles
+                    para que cumplas todo lo que te propongas.
+                    Me siento una persona muy afortunada por poder estar a tu lado.
+                    Puede sonar egocéntrico, pero realmente creo que soy la persona más afortunada del mundo.
+                    Tener una compañera como tú hace que la vida sea mucho más bonita.
+                    Gracias por ser como eres, gracias por amarme y, sobre todo,
+                    gracias por dejarme compartir un instante de tu vida contigo.
+                </p>
+                <p>
+                    Hice esta pequeña página y espero poder hacer que exista en la web toda la vida.
+                    No puedo bajarte el universo entero, aunque te lo mereces, y muchas cosas son inciertas,
+                    pero al menos quiero que en esta pequeña web en el inmenso mundo de internet
+                    quede inmortalizado que existe una persona increíble y esa persona eres tú.
+                </p>
+                <p>¡FELIZ CUMPLEAÑOS, AMOR!</p>
+                <p>Atte.: Diego</p>
+            </div>
+        </article>
+
+        <div class="collage collage-izquierda">
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-patagonia" role="img" aria-label="Valle patagónico al pie del Fitz Roy"></div>
+            </figure>
+            <figure class="polaroid">
+                <!-- Cuando tengas una foto de Mili, sustituye la ilustración por un <img> con su ruta y texto alternativo. -->
+                <div class="polaroid-vista foto-camara" role="img" aria-label="Cámara analógica sobre una tela de lino"></div>
+            </figure>
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-edicion" role="img" aria-label="Mesa de edición analógica con negativos y una lupa"></div>
+            </figure>
+            <figure class="polaroid polaroid-pequena">
+                <div class="polaroid-vista foto-flores" role="img" aria-label="Flores silvestres secas sobre papel"></div>
+            </figure>
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-nahuel-huapi" role="img" aria-label="Lago Nahuel Huapi entre montañas y neblina"></div>
+            </figure>
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-pelicula" role="img" aria-label="Rollos de película sobre una mesa de madera"></div>
+            </figure>
+            <figure class="polaroid polaroid-pequena">
+                <div class="polaroid-vista foto-rama" role="img" aria-label="Rama de eucalipto prensada sobre papel"></div>
+            </figure>
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-sello" role="img" aria-label="Cuaderno abierto con una pluma y un sello de cera"></div>
+            </figure>
+        </div>
+
+        <div class="collage collage-derecha">
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-purmamarca" role="img" aria-label="Purmamarca al pie de los cerros de colores de Jujuy"></div>
+            </figure>
+            <figure class="polaroid">
+                <!-- Cuando tengas una foto de ustedes, sustituye la ilustración por un <img> con su ruta y texto alternativo. -->
+                <div class="polaroid-vista foto-microfono" role="img" aria-label="Micrófono vintage en un estudio de radio"></div>
+            </figure>
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-prensa" role="img" aria-label="Redacción de Buenos Aires con una máquina de escribir y un periódico"></div>
+            </figure>
+            <figure class="polaroid polaroid-pequena">
+                <div class="polaroid-vista foto-hornero" role="img" aria-label="Estampilla antigua con un hornero y su nido"></div>
+            </figure>
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-eucalipto" role="img" aria-label="Hojas de eucalipto iluminadas por el sol"></div>
+            </figure>
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-radio" role="img" aria-label="Radio antigua de madera"></div>
+            </figure>
+            <figure class="polaroid polaroid-pequena">
+                <div class="polaroid-vista foto-reportera" role="img" aria-label="Cuaderno y grabadora portátil de reportaje"></div>
+            </figure>
+            <figure class="polaroid">
+                <div class="polaroid-vista foto-pampa" role="img" aria-label="Pastizal de la Pampa argentina al atardecer"></div>
+            </figure>
+        </div>
+    </main>
+
+    <main class="carta recuerdos" id="recuerdos" hidden>
+        <button class="boton-navegacion" id="volver-carta" type="button">
+            <span aria-hidden="true">←</span> Volver a la carta
+        </button>
+        <section class="hoja" aria-labelledby="titulo-recuerdos">
+            <h1 id="titulo-recuerdos" tabindex="-1">Recuerdos</h1>
+        </section>
+    </main>
+
+    <footer class="reproductor" id="reproductor" hidden>
+        <audio id="cancion" src="assets/musica/musica.mp3" controls loop
+               aria-label="Música de fondo"></audio>
+        <p id="estado-musica" role="status"></p>
+    </footer>
 
     <script src="js/script.js"></script>
 

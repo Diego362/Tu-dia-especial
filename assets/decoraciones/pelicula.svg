@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 236">
+  <defs>
+    <linearGradient id="cielo" x2="0" y2="1">
+      <stop stop-color="#86a8a7"/><stop offset="1" stop-color="#ffe3ae"/>
+    </linearGradient>
+    <g id="pino" fill="#28443d">
+      <path d="M0 0L-6 15H-3L-10 26H-6L-14 39H14L6 26H10L3 15H6Z"/>
+    </g>
+    <pattern id="dientes" width="10" height="14" patternUnits="userSpaceOnUse">
+      <rect x="1" y="3" width="8" height="8" rx="1.5" fill="#d5c9a4"/>
+    </pattern>
+  </defs>
+  <rect x="5" y="4" width="140" height="228" rx="2" fill="#292d28"/>
+  <path fill="url(#dientes)" d="M10 6H20V230H10ZM130 6H140V230H130Z"/>
+  <rect x="25" y="16" width="100" height="96" fill="url(#cielo)"/>
+  <circle cx="99" cy="43" r="16" fill="#ffdb8f"/>
+  <path fill="#637779" d="M25 79L43 52L53 61L69 30L81 58L88 50L125 87V112H25Z"/>
+  <path fill="#fcf1d5" d="M42 54L53 61L69 30L81 58L88 50L101 63L87 58L79 67L68 47L63 59L61 54L53 70Z"/>
+  <path fill="#3b5d53" d="M25 71L79 94L125 73V112H25Z"/>
+  <rect x="25" y="124" width="100" height="96" fill="url(#cielo)"/>
+  <path d="M25 171Q56 145 82 171L125 151V193H25Z" fill="#71877a"/>
+  <path d="M25 177H125V220H25Z" fill="#8ca69b"/>
+  <path d="M63 183H93M83 188H108M67 197H87M99 208H117" stroke="#f9dfac" stroke-width="2"/>
+  <use href="#pino" transform="translate(39 145)"/>
+  <use href="#pino" transform="translate(56 164) scale(.7)"/>
+  <path fill="#28443d" d="M25 181L77 190L44 201L86 220H25Z"/>
+  <path d="M80 144q5-3 9 2q5-7 11-5" fill="none" stroke="#334f47" stroke-width="2"/>
+</svg>

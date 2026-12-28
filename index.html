@@ -6,44 +6,117 @@
 
     <title>Tu día especial</title>
 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Cormorant+Garamond:wght@500&amp;display=swap">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
-    <!-- Portada inicial -->
     <main class="portada" id="portada">
-
         <div class="enredaderas" aria-hidden="true">
-            <img src="assets/decoraciones/enredadera.png"
-                alt="">
+            <img src="assets/decoraciones/enredadera.png" alt="">
         </div>
 
-</div>
-
         <div class="escena">
-
             <img class="imagen-portada"
                  src="assets/decoraciones/portada.webp"
                  alt="Tu día especial. Para la persona más increíble que conozco">
 
-            <button class="sello" id="sello"
-                    type="button"
-                    aria-label="Abrir carta">
-            </button>
-
+            <button class="sello" id="sello" type="button" aria-label="Abrir carta"></button>
         </div>
-
     </main>
 
-    <!-- Menú principal provisional -->
-    <section class="album" id="album" hidden>
+    <main class="carta" id="carta" hidden>
+        <article class="hoja" aria-labelledby="titulo-carta">
+            <h1 id="titulo-carta" tabindex="-1">Mili</h1>
+            <div class="mensaje">
+                <p>¡Hola, amor!</p>
+                <p>
+                    Ha pasado muchísimo tiempo desde que escribí una carta. No sé muy bien qué escribir.
+                    Para serte sincero, estoy improvisando todo lo que escribo a medida que se me ocurre.
+                    Tal vez sea la forma más bonita de hacerlo, ¿no?
+                    Así podré dejar salir a flote lo que siento y pienso en este momento.
+                    ¿Cómo debería empezar? Bueno, lo primero sería que... Te amo.
+                    Sé que lo digo mucho y la verdad es que me da miedo que algún día esa palabra
+                    que te digo todo el tiempo pierda su significado dentro de ti.
+                    Aun así, quiero que sepas que cada vez que lo digo o pienso,
+                    lo hago desde lo más profundo de mi ser.
+                    Amo todo tu ser. Amo lo expresiva que eres. Me hace saber al momento cómo estás.
+                    Amo cómo, cuando vamos en la calle, tomas mi mano siempre, no importa si hace mucho calor.
+                    Amo verte sentada en tu escritorio, completamente enfocada porque estás haciendo algo.
+                    Amo cómo te ríes de las bobadas que yo digo.
+                    Amo cómo me preguntas si quiero jugar. Siento que te importan mis gustos.
+                    Amo cuando dices que me veo lindo aunque mi autoestima esté por los suelos.
+                    Amo cómo te brillan los ojitos cuando menciono algo de comer que se te antoja
+                    o cuando estamos en un sitio que te encanta.
+                    Cada día te conozco más y cada día encuentro un motivo más para amarte más y más.
+                </p>
+                <p>
+                    Estoy muy orgulloso de ti, ¿sabes? Tal vez no te imaginas cuánto.
+                    Cada uno de tus logros lo celebro incluso más que los míos.
+                    Me hace muy feliz verte cumplir tus metas, tus aspiraciones,
+                    y espero poder seguir apoyándote en cada sueño que tengas.
+                    Prometo dar todo de mí para apoyarte de todas las maneras que me sean posibles
+                    para que cumplas todo lo que te propongas.
+                    Me siento una persona muy afortunada por poder estar a tu lado.
+                    Puede sonar egocéntrico, pero realmente creo que soy la persona más afortunada del mundo.
+                    Tener una compañera como tú hace que la vida sea mucho más bonita.
+                    Gracias por ser como eres, gracias por amarme y, sobre todo,
+                    gracias por dejarme compartir un instante de tu vida contigo.
+                </p>
+                <p>
+                    Hice esta pequeña página y espero poder hacer que exista en la web toda la vida.
+                    No puedo bajarte el universo entero, aunque te lo mereces, y muchas cosas son inciertas,
+                    pero al menos quiero que en esta pequeña web en el inmenso mundo de internet
+                    quede inmortalizado que existe una persona increíble y esa persona eres tú.
+                </p>
+                <p>¡FELIZ CUMPLEAÑOS, AMOR!</p>
+                <p>Atte.: Diego</p>
+            </div>
+            <button class="flor" id="cerrar-carta" type="button"
+                    aria-label="Cerrar carta y volver a la portada" title="Volver a la portada">
+                <svg viewBox="0 0 96 88" aria-hidden="true" fill="none" stroke-linecap="round">
+                    <defs>
+                        <linearGradient id="petalo" x2="0" y2="1">
+                            <stop stop-color="#fffbed"/>
+                            <stop offset="1" stop-color="#e0bd80"/>
+                        </linearGradient>
+                        <g id="hoja-flor" stroke="#45583b">
+                            <path fill="#819364" d="M0 0Q-18-4-16-28Q2-17 0 0Z"/>
+                            <path d="M0 0L-12-21"/>
+                        </g>
+                        <g id="petalos">
+                            <path fill="url(#petalo)" stroke="#987a48" d="M0 1C-6-4-13-23-3-22Q0-20 3-23C13-22 6-4 0 1Z"/>
+                            <path stroke="#c29960" d="M0-4L-1-15"/>
+                        </g>
+                    </defs>
+                    <path stroke="#485936" stroke-width="2" d="M13 80Q47 65 58 32M32 69Q20 54 19 40M42 59Q65 60 79 48"/>
+                    <use href="#hoja-flor" transform="translate(28 64) rotate(-22)"/>
+                    <use href="#hoja-flor" transform="translate(34 68) rotate(125)"/>
+                    <use href="#hoja-flor" transform="translate(42 58) rotate(16)"/>
+                    <use href="#hoja-flor" transform="translate(56 58) rotate(136) scale(.75)"/>
+                    <path fill="#c89c52" stroke="#886531" d="M19 43Q7 30 17 30Q24 30 19 43M76 51Q82 37 87 44Q90 51 76 51"/>
+                    <g transform="translate(59 30) rotate(-12)">
+                        <use href="#petalos"/>
+                        <use href="#petalos" transform="rotate(45)"/>
+                        <use href="#petalos" transform="rotate(90)"/>
+                        <use href="#petalos" transform="rotate(135)"/>
+                        <use href="#petalos" transform="rotate(180)"/>
+                        <use href="#petalos" transform="rotate(225)"/>
+                        <use href="#petalos" transform="rotate(270)"/>
+                        <use href="#petalos" transform="rotate(315)"/>
+                        <circle r="7" fill="#cc9439" stroke="#865a26"/>
+                        <circle r="4" stroke="#795421" stroke-width="2" stroke-dasharray="1 3"/>
+                    </g>
+                </svg>
+            </button>
+        </article>
+    </main>
 
-        <h1>Tu día especial</h1>
-        <p>Bienvenida a nuestros recuerdos.</p>
-
-    </section>
+    <footer class="reproductor" id="reproductor" hidden>
+        <audio id="cancion" src="assets/musica/musica.mp3" controls loop
+               aria-label="Música de fondo"></audio>
+        <p id="estado-musica" role="status"></p>
+    </footer>
 
     <script src="js/script.js"></script>
-
 </body>
 </html>

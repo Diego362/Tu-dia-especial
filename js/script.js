@@ -2,10 +2,6 @@ const portada = document.getElementById("portada");
 const sello = document.getElementById("sello");
 const carta = document.getElementById("carta");
 const tituloCarta = document.getElementById("titulo-carta");
-const recuerdos = document.getElementById("recuerdos");
-const tituloRecuerdos = document.getElementById("titulo-recuerdos");
-const irRecuerdos = document.getElementById("ir-recuerdos");
-const volverCarta = document.getElementById("volver-carta");
 const reproductor = document.getElementById("reproductor");
 const cancion = document.getElementById("cancion");
 const estadoMusica = document.getElementById("estado-musica");
@@ -37,21 +33,14 @@ if (hayCancion) {
     iniciarMusica();
 }
 
-irRecuerdos.addEventListener("click", () => {
-    carta.hidden = true;
-    recuerdos.hidden = false;
-    tituloRecuerdos.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-});
+const flor = document.getElementById("cerrar-carta");
+const escena = portada.querySelector(".escena");
 
-volverCarta.addEventListener("click", () => {
-    recuerdos.hidden = true;
-    carta.hidden = false;
-    irRecuerdos.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-});
+function esperarAnimaciones(elemento) {
+    return Promise.allSettled(elemento.getAnimations().map(animacion => animacion.finished));
+}
 
-sello.addEventListener("click", () => {
+sello.addEventListener("click", async () => {
     sello.disabled = true;
     portada.classList.add("abriendo");
 
@@ -59,20 +48,28 @@ sello.addEventListener("click", () => {
         iniciarMusica();
     }
 
-    const reducirMovimiento = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+    await esperarAnimaciones(escena);
+    portada.hidden = true;
+    carta.hidden = false;
+    window.scrollTo(0, 0);
+    tituloCarta.focus({ preventScroll: true });
+});
 
-    const mostrarCarta = () => {
-        portada.hidden = true;
-        carta.hidden = false;
-        tituloCarta.focus({ preventScroll: true });
-        window.scrollTo(0, 0);
-    };
+flor.addEventListener("click", async () => {
+    flor.disabled = true;
+    carta.classList.add("cerrando");
+    await esperarAnimaciones(carta);
 
-    if (reducirMovimiento) {
-        mostrarCarta();
-    } else {
-        setTimeout(mostrarCarta, 1500);
-    }
+    carta.hidden = true;
+    carta.classList.remove("cerrando");
+    flor.disabled = false;
+    portada.hidden = false;
+    window.scrollTo(0, 0);
+
+    // Aplicar el estado ampliado antes de invertir la transición del sobre.
+    escena.getBoundingClientRect();
+    portada.classList.remove("abriendo");
+    await esperarAnimaciones(escena);
+    sello.disabled = false;
+    sello.focus({ preventScroll: true });
 });

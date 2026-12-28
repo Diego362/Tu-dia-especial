@@ -22,15 +22,25 @@ body {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    background: radial-gradient(
+        ellipse at center,
+        #d8d3c6 0%,
+        #c8c3b5 65%,
+        #c0bbad 100%
+    );
 }
-
-/* Composición visual */
 
 .escena {
     position: relative;
     width: min(100vw, 150svh);
     aspect-ratio: 3 / 2;
-
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
     transition:
         transform 1.5s ease,
         opacity 1.5s ease;
@@ -48,19 +58,14 @@ body {
 
 .sello {
     position: absolute;
-
     left: 50%;
     top: 63%;
-
     width: 11%;
     aspect-ratio: 1;
-
     transform: translate(-50%, -50%);
-
     border: none;
     border-radius: 50%;
     background: transparent;
-
     cursor: pointer;
 
     transition: box-shadow 0.4s ease;
@@ -70,20 +75,25 @@ body {
     box-shadow: 0 0 25px rgba(255, 230, 190, 0.6);
 }
 
-.sello:focus-visible {
+.sello:focus-visible,
+.flor:focus-visible {
     outline: 2px solid #435442;
     outline-offset: 5px;
 }
 
 /* Transición hacia la carta */
 
-.portada.abriendo .escena {
-    transform: scale(2.5);
+.enredaderas {
+    transition: opacity 1.5s ease;
+}
+
+.portada.abriendo .enredaderas {
     opacity: 0;
 }
 
-.portada.abriendo .sello {
-    pointer-events: none;
+.portada.abriendo .escena {
+    transform: scale(2.5);
+    opacity: 0;
 }
 
 /* Carta */
@@ -94,50 +104,48 @@ body {
     display: grid;
     align-content: center;
     justify-items: center;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-        "navegacion navegacion"
-        "hoja hoja"
-        "foto-izquierda foto-derecha";
-    gap: 1.75rem 1rem;
+    grid-template-columns: minmax(0, 1fr);
     padding: clamp(1rem, 5vw, 4rem);
     background: radial-gradient(ellipse at top, #ded8c8, #c0bbad 80%);
     animation: aparecer 1s ease;
 }
 
-.carta .enredaderas {
-    bottom: auto;
-    height: 100%;
-    max-height: 100svh;
-    opacity: 0.8;
+.carta.cerrando {
+    animation: cerrar 1s ease-in forwards;
+    transform-origin: bottom center;
 }
 
-.boton-navegacion {
-    grid-area: navegacion;
-    position: relative;
-    z-index: 6;
-    justify-self: end;
-    min-height: 2.75rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid #6f795f;
-    border-radius: 2px;
-    background: #e5e8d8;
-    color: #384632;
-    font: 600 1.2rem "Cormorant Garamond", Georgia, serif;
+@keyframes cerrar {
+    to {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+
+.flor {
+    display: block;
+    width: clamp(4.5rem, 12vw, 6rem);
+    margin-top: 1.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
     cursor: pointer;
 }
 
-.boton-navegacion:hover {
-    background: #d4ddc4;
+.flor svg {
+    display: block;
+    width: 100%;
+    filter: drop-shadow(1px 2px 1px #63461b38);
+    transform-origin: 15% 90%;
+    transition: transform 0.35s ease;
 }
 
-.boton-navegacion:focus-visible {
-    outline: 2px solid #435442;
-    outline-offset: 3px;
+.flor:is(:hover, :focus-visible) svg {
+    transform: rotate(-6deg) scale(1.06);
 }
 
 .hoja {
-    grid-area: hoja;
     position: relative;
     z-index: 6;
     width: min(100%, 46rem);
@@ -193,190 +201,6 @@ body {
     margin-top: 1em;
 }
 
-.collage {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-self: start;
-    gap: clamp(0.65rem, 2vw, 1.5rem);
-    width: 100%;
-    max-width: 22rem;
-}
-
-.collage-izquierda {
-    grid-area: foto-izquierda;
-}
-
-.collage-derecha {
-    grid-area: foto-derecha;
-}
-
-.polaroid {
-    position: relative;
-    z-index: 6;
-    width: 92%;
-    padding: clamp(0.35rem, 1vw, 0.65rem);
-    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
-    border: 1px solid #bac0a9;
-    border-radius: 1px 3px 2px 1px;
-    background:
-        repeating-linear-gradient(118deg, #58654b0d 0 1px, transparent 1px 4px),
-        linear-gradient(145deg, #f3f0e3, #dbe1cc);
-    box-shadow: 0 3px 5px #34412e2b, 1px 8px 13px #34412e38;
-    transform: rotate(-7deg);
-}
-
-.polaroid:nth-child(even) {
-    justify-self: end;
-    transform: rotate(8deg);
-}
-
-.collage-derecha .polaroid:nth-child(odd) {
-    justify-self: end;
-    transform: rotate(7deg);
-}
-
-.collage-derecha .polaroid:nth-child(even) {
-    justify-self: start;
-    transform: rotate(-8deg);
-}
-
-.polaroid-pequena {
-    width: 76%;
-}
-
-.polaroid::before {
-    content: "";
-    position: absolute;
-    top: -0.45rem;
-    left: 50%;
-    width: 44%;
-    height: 1rem;
-    background: #a3ad8cbf;
-    transform: translateX(-50%) rotate(4deg);
-}
-
-.polaroid img,
-.polaroid-vista {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-}
-
-.polaroid img {
-    object-fit: cover;
-}
-
-/* Cada vista muestra una celda de la cuadrícula de 4 × 4. */
-.polaroid-vista {
-    background-image:
-        linear-gradient(155deg, #b7c49ce0, #638552e0),
-        url("../assets/decoraciones/atlas-argentino-vintage.png");
-    background-repeat: no-repeat;
-    background-size: 100% 100%, 400% 400%;
-    background-position: center, var(--celda-foto);
-    background-blend-mode: soft-light;
-}
-
-.foto-patagonia {
-    --celda-foto: 0% 0%;
-}
-
-.foto-camara {
-    --celda-foto: 33.3333% 0%;
-}
-
-.foto-edicion {
-    --celda-foto: 66.6667% 0%;
-}
-
-.foto-flores {
-    --celda-foto: 100% 0%;
-}
-
-.foto-nahuel-huapi {
-    --celda-foto: 0% 33.3333%;
-}
-
-.foto-pelicula {
-    --celda-foto: 33.3333% 33.3333%;
-}
-
-.foto-rama {
-    --celda-foto: 66.6667% 33.3333%;
-}
-
-.foto-sello {
-    --celda-foto: 100% 33.3333%;
-}
-
-.foto-purmamarca {
-    --celda-foto: 0% 66.6667%;
-}
-
-.foto-microfono {
-    --celda-foto: 33.3333% 66.6667%;
-}
-
-.foto-prensa {
-    --celda-foto: 66.6667% 66.6667%;
-}
-
-.foto-hornero {
-    --celda-foto: 100% 66.6667%;
-}
-
-.foto-eucalipto {
-    --celda-foto: 0% 100%;
-}
-
-.foto-radio {
-    --celda-foto: 33.3333% 100%;
-}
-
-.foto-reportera {
-    --celda-foto: 66.6667% 100%;
-}
-
-.foto-pampa {
-    --celda-foto: 100% 100%;
-}
-
-@media (min-width: 58rem) {
-    .carta {
-        justify-content: center;
-        grid-template-columns: minmax(0, 11rem) minmax(0, 46rem) minmax(0, 11rem);
-        grid-template-areas:
-            "navegacion navegacion navegacion"
-            "foto-izquierda hoja foto-derecha";
-    }
-
-    .collage {
-        grid-template-columns: minmax(0, 1fr);
-        align-self: stretch;
-        align-content: space-between;
-        gap: 0;
-        padding-block: 0.75rem;
-    }
-
-    .collage .polaroid {
-        width: 78%;
-        max-width: 8.25rem;
-    }
-
-    .collage .polaroid-pequena {
-        width: 65%;
-        max-width: 6.5rem;
-    }
-}
-
-.carta.recuerdos {
-    align-content: start;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        "navegacion"
-        "hoja";
-}
-
 .reproductor {
     position: sticky;
     bottom: 0;
@@ -412,37 +236,16 @@ body {
 /* Accesibilidad */
 
 @media (prefers-reduced-motion: reduce) {
-    .escena {
+    .escena, .enredaderas, .flor svg {
         transition: none;
     }
 
-    .carta {
+    .carta, .carta.cerrando {
         animation: none;
     }
 }
 
-/* Ajuste final de la portada */
-
-.portada {
-    background: radial-gradient(
-        ellipse at center,
-        #d8d3c6 0%,
-        #c8c3b5 65%,
-        #c0bbad 100%
-    );
-}
-
-.escena {
-    mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 5%,
-        black 95%,
-        transparent 100%
-    );
-}
-
-/* ENREDADERAS LATERALES */
+/* Enredaderas laterales */
 
 .enredaderas {
     position: absolute;
@@ -456,9 +259,5 @@ body {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: fill;
-    opacity: 1;
-    border: none;
-    outline: none;
 }
 

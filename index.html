@@ -10,39 +10,21 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
-    <!-- Portada inicial -->
     <main class="portada" id="portada">
-
-        <div class="enredaderas" aria-hidden="true">
-            <img src="assets/decoraciones/enredadera.png"
-                alt="">
-        </div>
-
-        <div class="escena">
-
-            <img class="imagen-portada"
-                 src="assets/decoraciones/portada.webp"
-                 alt="Tu día especial. Para la persona más increíble que conozco">
-
-            <button class="sello" id="sello"
-                    type="button"
-                    aria-label="Abrir carta">
-            </button>
-
-        </div>
-
-    </main>
-
-    <main class="carta" id="carta" hidden>
-        <button class="boton-navegacion" id="ir-recuerdos" type="button">
-            Siguiente <span aria-hidden="true">→</span>
-        </button>
-
         <div class="enredaderas" aria-hidden="true">
             <img src="assets/decoraciones/enredadera.png" alt="">
         </div>
 
+        <div class="escena">
+            <img class="imagen-portada"
+                 src="assets/decoraciones/portada.webp"
+                 alt="Tu día especial. Para la persona más increíble que conozco">
+
+            <button class="sello" id="sello" type="button" aria-label="Abrir carta"></button>
+        </div>
+    </main>
+
+    <main class="carta" id="carta" hidden>
         <article class="hoja" aria-labelledby="titulo-carta">
             <h1 id="titulo-carta" tabindex="-1">Mili</h1>
             <div class="mensaje">
@@ -89,72 +71,44 @@
                 <p>¡FELIZ CUMPLEAÑOS, AMOR!</p>
                 <p>Atte.: Diego</p>
             </div>
+            <button class="flor" id="cerrar-carta" type="button"
+                    aria-label="Cerrar carta y volver a la portada" title="Volver a la portada">
+                <svg viewBox="0 0 96 88" aria-hidden="true" fill="none" stroke-linecap="round">
+                    <defs>
+                        <linearGradient id="petalo" x2="0" y2="1">
+                            <stop stop-color="#fffbed"/>
+                            <stop offset="1" stop-color="#e0bd80"/>
+                        </linearGradient>
+                        <g id="hoja-flor" stroke="#45583b">
+                            <path fill="#819364" d="M0 0Q-18-4-16-28Q2-17 0 0Z"/>
+                            <path d="M0 0L-12-21"/>
+                        </g>
+                        <g id="petalos">
+                            <path fill="url(#petalo)" stroke="#987a48" d="M0 1C-6-4-13-23-3-22Q0-20 3-23C13-22 6-4 0 1Z"/>
+                            <path stroke="#c29960" d="M0-4L-1-15"/>
+                        </g>
+                    </defs>
+                    <path stroke="#485936" stroke-width="2" d="M13 80Q47 65 58 32M32 69Q20 54 19 40M42 59Q65 60 79 48"/>
+                    <use href="#hoja-flor" transform="translate(28 64) rotate(-22)"/>
+                    <use href="#hoja-flor" transform="translate(34 68) rotate(125)"/>
+                    <use href="#hoja-flor" transform="translate(42 58) rotate(16)"/>
+                    <use href="#hoja-flor" transform="translate(56 58) rotate(136) scale(.75)"/>
+                    <path fill="#c89c52" stroke="#886531" d="M19 43Q7 30 17 30Q24 30 19 43M76 51Q82 37 87 44Q90 51 76 51"/>
+                    <g transform="translate(59 30) rotate(-12)">
+                        <use href="#petalos"/>
+                        <use href="#petalos" transform="rotate(45)"/>
+                        <use href="#petalos" transform="rotate(90)"/>
+                        <use href="#petalos" transform="rotate(135)"/>
+                        <use href="#petalos" transform="rotate(180)"/>
+                        <use href="#petalos" transform="rotate(225)"/>
+                        <use href="#petalos" transform="rotate(270)"/>
+                        <use href="#petalos" transform="rotate(315)"/>
+                        <circle r="7" fill="#cc9439" stroke="#865a26"/>
+                        <circle r="4" stroke="#795421" stroke-width="2" stroke-dasharray="1 3"/>
+                    </g>
+                </svg>
+            </button>
         </article>
-
-        <div class="collage collage-izquierda">
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-patagonia" role="img" aria-label="Valle patagónico al pie del Fitz Roy"></div>
-            </figure>
-            <figure class="polaroid">
-                <!-- Cuando tengas una foto de Mili, sustituye la ilustración por un <img> con su ruta y texto alternativo. -->
-                <div class="polaroid-vista foto-camara" role="img" aria-label="Cámara analógica sobre una tela de lino"></div>
-            </figure>
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-edicion" role="img" aria-label="Mesa de edición analógica con negativos y una lupa"></div>
-            </figure>
-            <figure class="polaroid polaroid-pequena">
-                <div class="polaroid-vista foto-flores" role="img" aria-label="Flores silvestres secas sobre papel"></div>
-            </figure>
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-nahuel-huapi" role="img" aria-label="Lago Nahuel Huapi entre montañas y neblina"></div>
-            </figure>
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-pelicula" role="img" aria-label="Rollos de película sobre una mesa de madera"></div>
-            </figure>
-            <figure class="polaroid polaroid-pequena">
-                <div class="polaroid-vista foto-rama" role="img" aria-label="Rama de eucalipto prensada sobre papel"></div>
-            </figure>
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-sello" role="img" aria-label="Cuaderno abierto con una pluma y un sello de cera"></div>
-            </figure>
-        </div>
-
-        <div class="collage collage-derecha">
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-purmamarca" role="img" aria-label="Purmamarca al pie de los cerros de colores de Jujuy"></div>
-            </figure>
-            <figure class="polaroid">
-                <!-- Cuando tengas una foto de ustedes, sustituye la ilustración por un <img> con su ruta y texto alternativo. -->
-                <div class="polaroid-vista foto-microfono" role="img" aria-label="Micrófono vintage en un estudio de radio"></div>
-            </figure>
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-prensa" role="img" aria-label="Redacción de Buenos Aires con una máquina de escribir y un periódico"></div>
-            </figure>
-            <figure class="polaroid polaroid-pequena">
-                <div class="polaroid-vista foto-hornero" role="img" aria-label="Estampilla antigua con un hornero y su nido"></div>
-            </figure>
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-eucalipto" role="img" aria-label="Hojas de eucalipto iluminadas por el sol"></div>
-            </figure>
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-radio" role="img" aria-label="Radio antigua de madera"></div>
-            </figure>
-            <figure class="polaroid polaroid-pequena">
-                <div class="polaroid-vista foto-reportera" role="img" aria-label="Cuaderno y grabadora portátil de reportaje"></div>
-            </figure>
-            <figure class="polaroid">
-                <div class="polaroid-vista foto-pampa" role="img" aria-label="Pastizal de la Pampa argentina al atardecer"></div>
-            </figure>
-        </div>
-    </main>
-
-    <main class="carta recuerdos" id="recuerdos" hidden>
-        <button class="boton-navegacion" id="volver-carta" type="button">
-            <span aria-hidden="true">←</span> Volver a la carta
-        </button>
-        <section class="hoja" aria-labelledby="titulo-recuerdos">
-            <h1 id="titulo-recuerdos" tabindex="-1">Recuerdos</h1>
-        </section>
     </main>
 
     <footer class="reproductor" id="reproductor" hidden>
@@ -164,6 +118,5 @@
     </footer>
 
     <script src="js/script.js"></script>
-
 </body>
 </html>

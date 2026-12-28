@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">
+  <defs>
+    <linearGradient id="papel" x2=".4" y2="1">
+      <stop stop-color="#fff9e6"/><stop offset="1" stop-color="#dec69d"/>
+    </linearGradient>
+    <radialGradient id="lacre" cx=".35" cy=".25" r=".8">
+      <stop stop-color="#91a07b"/><stop offset=".7" stop-color="#47654e"/>
+      <stop offset=".87" stop-color="#304b3b"/><stop offset="1" stop-color="#758667"/>
+    </radialGradient>
+    <g id="hoja">
+      <path d="M0 0Q-17-19 0-39Q15-20 0 0" fill="#60765b" stroke="#c6c695"/>
+      <path d="M0 0V-30" stroke="#b1b887"/>
+    </g>
+    <g id="flor">
+      <path d="M0-3C-13-22-23 3-6 2C-24 12 2 24 0 7C8 25 25 7 7 3C26-2 6-22 3-5C10-23-12-20 0-3" fill="#fff7db"/>
+      <circle r="4.5" fill="#c49043"/>
+    </g>
+  </defs>
+  <path d="M96 126Q80 61 44 32M90 109Q93 50 119 22M98 124Q145 58 163 63" stroke="#dfca8e" stroke-width="2" fill="none"/>
+  <use href="#hoja" transform="translate(85 91) rotate(-65)"/>
+  <use href="#hoja" transform="translate(73 66) rotate(-4)"/>
+  <use href="#hoja" transform="translate(100 65) rotate(56)"/>
+  <use href="#hoja" transform="translate(122 94) rotate(15)"/>
+  <use href="#hoja" transform="translate(132 90) rotate(81)"/>
+  <use href="#flor" transform="translate(45 33) rotate(-16)"/>
+  <use href="#flor" transform="translate(119 24) scale(.8)"/>
+  <use href="#flor" transform="translate(163 64) scale(.65)"/>
+  <g stroke="#ae9061" stroke-linejoin="round" fill="url(#papel)">
+    <rect x="14" y="99" width="172" height="108" rx="3"/>
+    <path d="M15 206L100 136L185 206Z"/>
+    <path d="M15 100L94 163Q100 168 106 163L185 100Z"/>
+  </g>
+  <circle cx="100" cy="158" r="21" fill="url(#lacre)" stroke="#3a513d"/>
+  <circle cx="100" cy="158" r="16" fill="none" stroke="#d5ba79"/>
+  <text x="100" y="165" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="21" fill="#ffe5a0">M</text>
+</svg>

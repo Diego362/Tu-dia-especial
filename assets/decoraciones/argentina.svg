@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#433e31" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#fff3dc" stroke="#fff3dc" stroke-width="7" stroke-dasharray="4 4" d="M6 12H94V88H6Z"/>
+  <path fill="#8bb5c4" stroke="none" d="M10 16H90V33H10ZM10 50H90V67H10Z"/>
+  <path transform="rotate(0 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(22.5 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(45 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(67.5 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(90 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(112.5 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(135 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(157.5 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(180 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(202.5 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(225 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(247.5 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(270 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(292.5 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(315 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <path transform="rotate(337.5 50 41)" d="M50 31V26" stroke="#b17e34"/>
+  <circle cx="50" cy="41" r="8" fill="#e3ad49" stroke="#b17e34"/>
+  <text x="50" y="80" text-anchor="middle" font-family="Georgia" font-size="10" letter-spacing="1" fill="#39544a" stroke="none">ARGENTINA</text>
+</svg>

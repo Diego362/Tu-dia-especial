@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 180" fill="#f5dfac">
+  <defs><g id="pata">
+    <path d="M-12 5Q-7-2 0-2T12 5C21 19 6 15 0 14S-21 19-12 5"/>
+    <ellipse cx="-14" cy="-5" rx="4" ry="6" transform="rotate(-22 -14 -5)"/>
+    <ellipse cx="-5" cy="-12" rx="4" ry="6"/>
+    <ellipse cx="5" cy="-12" rx="4" ry="6"/>
+    <ellipse cx="14" cy="-5" rx="4" ry="6" transform="rotate(22 14 -5)"/>
+  </g></defs>
+  <use href="#pata" transform="translate(34 44) rotate(136)" opacity=".45"/>
+  <use href="#pata" transform="translate(85 84) rotate(173)" opacity=".7"/>
+  <use href="#pata" transform="translate(54 149) rotate(204)"/>
+</svg>

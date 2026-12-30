@@ -66,7 +66,7 @@ flor.addEventListener("click", async () => {
     portada.hidden = false;
     window.scrollTo(0, 0);
 
-    // Aplicar el estado ampliado antes de invertir la transición del sobre.
+    // Aplicar el estado ampliado antes de invertir la transición del sobre. Test comment
     escena.getBoundingClientRect();
     portada.classList.remove("abriendo");
     await esperarAnimaciones(escena);

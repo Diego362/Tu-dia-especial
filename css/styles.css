@@ -431,3 +431,42 @@ body {
     height: 100%;
 }
 
+@media (max-width: 48rem) and (orientation: portrait) {
+    .portada {
+        position: relative;
+    }
+
+    .escena {
+        flex: none;
+        width: min(143vw, 105svh);
+        mask-image:
+            linear-gradient(to bottom, transparent, black 10%, black 90%, transparent),
+            linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        mask-composite: intersect;
+    }
+
+    .enredaderas img {
+        display: none;
+    }
+
+    .enredaderas::before,
+    .enredaderas::after {
+        content: "";
+        position: absolute;
+        width: 50%;
+        height: 31svh;
+        background: url("../assets/decoraciones/enredadera.png") left top / auto 100% no-repeat;
+    }
+
+    .enredaderas::before {
+        top: 0;
+        left: -6svh;
+    }
+
+    .enredaderas::after {
+        bottom: 3rem;
+        right: -6svh;
+        transform: rotate(180deg);
+    }
+}
+
